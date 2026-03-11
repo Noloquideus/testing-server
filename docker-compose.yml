@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    container_name: fastapi-ping
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app/src
+    command: uv run uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
